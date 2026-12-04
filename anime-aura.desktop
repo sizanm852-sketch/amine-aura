@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Anime Gesture Aura
+Comment=Real-time webcam anime aura & hand-gesture power VFX
+Exec=/home/sizan/Python/anime_aura/run.sh
+Path=/home/sizan/Python/anime_aura
+Icon=/home/sizan/Python/anime_aura/icon.svg
+Terminal=false
+Categories=AudioVideo;Video;Graphics;
+StartupNotify=true

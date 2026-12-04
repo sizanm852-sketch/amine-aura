@@ -1,0 +1,83 @@
+name: Build Anime Gesture Aura App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install opencv-python mediapipe numpy pyinstaller
+
+      - name: Download MediaPipe HandLandmarker model if missing
+        shell: python
+        run: |
+          import os, urllib.request
+          url = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+          if not os.path.exists("hand_landmarker.task"):
+              urllib.request.urlretrieve(url, "hand_landmarker.task")
+              print("Downloaded hand_landmarker.task")
+
+      - name: Build Windows EXE with PyInstaller
+        run: pyinstaller --noconfirm --onefile --windowed --name="AnimeGestureAura" --add-data="hand_landmarker.task;." --collect-all=mediapipe main.py
+
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimeGestureAura-Windows-EXE
+          path: dist/AnimeGestureAura.exe
+          retention-days: 14
+
+  build-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install opencv-python mediapipe numpy pyinstaller
+
+      - name: Download MediaPipe HandLandmarker model if missing
+        shell: python
+        run: |
+          import os, urllib.request
+          url = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task"
+          if not os.path.exists("hand_landmarker.task"):
+              urllib.request.urlretrieve(url, "hand_landmarker.task")
+              print("Downloaded hand_landmarker.task")
+
+      - name: Build Linux Executable with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name="AnimeGestureAura" \
+            --add-data="hand_landmarker.task:." \
+            --collect-all=mediapipe \
+            main.py
+
+      - name: Upload Linux App Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimeGestureAura-Linux
+          path: dist/AnimeGestureAura
+          retention-days: 14
