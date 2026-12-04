@@ -506,22 +506,35 @@ def main():
         )
         return
 
-    cap = cv2.VideoCapture(0)
+    with open(MODEL_PATH, "rb") as f:
+        model_bytes = f.read()
+
+    base_options = python.BaseOptions(model_asset_buffer=model_bytes)
+    options = vision.HandLandmarkerOptions(
+        base_options=base_options,
+        running_mode=vision.RunningMode.VIDEO,
+        num_hands=2,
+        min_hand_detection_confidence=0.3,
+        min_hand_presence_confidence=0.3,
+        min_tracking_confidence=0.3,
+    )
+
+    if "--test" in sys.argv:
+        with vision.HandLandmarker.create_from_options(options) as landmarker:
+            dummy = np.zeros((240, 320, 3), dtype=np.uint8)
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=dummy)
+            landmarker.detect_for_video(mp_image, 0)
+        print("HandLandmarker self-test OK")
+        return
+
+    cap = cv2.VideoCapture(0, cv2.CAP_DSHOW) if sys.platform.startswith("win") else cv2.VideoCapture(0)
+    if not cap.isOpened() and sys.platform.startswith("win"):
+        cap = cv2.VideoCapture(0)
     if not cap.isOpened():
         print("Error: Could not access webcam.")
         return
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-
-    base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
-    options = vision.HandLandmarkerOptions(
-        base_options=base_options,
-        running_mode=vision.RunningMode.VIDEO,
-        num_hands=2,
-        min_hand_detection_confidence=0.45,
-        min_hand_presence_confidence=0.45,
-        min_tracking_confidence=0.45,
-    )
 
     gamma_lut = np.array([((i / 255.0) ** 0.55) * 255 for i in range(256)], dtype=np.uint8)
     current_key = "5"
@@ -572,7 +585,7 @@ def main():
                         else 1.0
                     )
                     palm_width = _dist(lm[5], lm[17])
-                    if handed_score >= 0.5 and palm_width >= 0.04:
+                    if handed_score >= 0.55 and palm_width >= 0.045:
                         valid_hands.append(lm)
 
             num_detected_hands = len(valid_hands)

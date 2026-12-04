@@ -1,4 +1,8 @@
-# Anime Gesture Aura
+<p align="center">
+  <img src="icon.svg" alt="Anime Gesture Aura" width="110" />
+</p>
+
+<h1 align="center">Anime Gesture Aura</h1>
 
 Real-time webcam anime aura, energy sphere, and transformation VFX driven by **MediaPipe HandLandmarker** and **OpenCV**.  
 Hold up different 1-hand or 2-hand gestures in front of your webcam to automatically trigger **Jujutsu Kaisen**, **Dragon Ball**, **Naruto**, **Bleach**, **Attack on Titan**, **Demon Slayer**, and **Pokémon** powers anchored to your palm.

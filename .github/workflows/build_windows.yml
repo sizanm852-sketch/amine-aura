@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install opencv-python mediapipe numpy pyinstaller
+          python -m pip install mediapipe numpy pyinstaller
 
       - name: Download MediaPipe HandLandmarker model if missing
         shell: python
@@ -33,7 +33,10 @@ jobs:
               print("Downloaded hand_landmarker.task")
 
       - name: Build Windows EXE with PyInstaller
-        run: pyinstaller --noconfirm --onefile --windowed --name="AnimeGestureAura" --add-data="hand_landmarker.task;." --collect-all=mediapipe main.py
+        run: pyinstaller --noconfirm --onefile --windowed --name="AnimeGestureAura" --icon="icon.ico" --add-data="hand_landmarker.task;." --collect-all=mediapipe --collect-all=cv2 --hidden-import=mediapipe.tasks.python.vision main.py
+
+      - name: Smoke test Windows EXE
+        run: .\dist\AnimeGestureAura.exe --test
 
       - name: Upload Windows EXE Artifact
         uses: actions/upload-artifact@v4
@@ -57,7 +60,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install opencv-python mediapipe numpy pyinstaller
+          python -m pip install mediapipe numpy pyinstaller
 
       - name: Download MediaPipe HandLandmarker model if missing
         shell: python
@@ -73,7 +76,12 @@ jobs:
           pyinstaller --noconfirm --onefile --windowed --name="AnimeGestureAura" \
             --add-data="hand_landmarker.task:." \
             --collect-all=mediapipe \
+            --collect-all=cv2 \
+            --hidden-import=mediapipe.tasks.python.vision \
             main.py
+
+      - name: Smoke test Linux executable
+        run: ./dist/AnimeGestureAura --test
 
       - name: Upload Linux App Artifact
         uses: actions/upload-artifact@v4
