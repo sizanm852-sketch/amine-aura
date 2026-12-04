@@ -13,6 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install Linux runtime libraries for MediaPipe & OpenCV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libgles2 libglib2.0-0
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -51,6 +56,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Install Linux runtime libraries for MediaPipe & OpenCV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libgles2 libglib2.0-0
 
       - name: Set up Python
         uses: actions/setup-python@v5
