@@ -5,6 +5,20 @@ Hold up different 1-hand or 2-hand gestures in front of your webcam to automatic
 
 ---
 
+## Download Application for PC (Windows & Linux)
+
+You do **not** need to install Python to run the app on your PC—prebuilt executables are generated automatically via GitHub Actions:
+
+1. Go to the **Actions** tab at the top of this GitHub repository.
+2. Click the latest **`Build Anime Gesture Aura App`** workflow run.
+3. Scroll down to the **Artifacts** section and download the build for your OS:
+   - **Windows:** Download **`AnimeGestureAura-Windows-EXE`**, extract the `.zip`, and double-click `AnimeGestureAura.exe`.
+   - **Linux:** Download **`AnimeGestureAura-Linux`**, extract the `.zip`, make it executable (`chmod +x AnimeGestureAura`), and run `./AnimeGestureAura`.
+
+> **Note:** GitHub requires you to be signed in to download workflow artifacts. Make sure your PC has a connected webcam.
+
+---
+
 ## Project Structure
 
 ```text
